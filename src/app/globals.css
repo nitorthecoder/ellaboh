@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+:root {
+  --void-black: #050505;
+  --deep-grey: #0A0A0A;
+  --blood-red: #8A0303;
+  --stark-white: #FAF9F6;
+  --muted-zinc: #71717A;
+  --crimson: #DC2626;
+  --insomniac-bg: #020202;
+  --insomniac-red: #FF1F1F;
+}
+
+@theme inline {
+  --color-void-black: var(--void-black);
+  --color-deep-grey: var(--deep-grey);
+  --color-blood-red: var(--blood-red);
+  --color-stark-white: var(--stark-white);
+  --color-muted-zinc: var(--muted-zinc);
+  --color-crimson: var(--crimson);
+  --color-insomniac-bg: var(--insomniac-bg);
+  --color-insomniac-red: var(--insomniac-red);
+  
+  --font-brutalist: "Syne", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@font-face {
+  font-family: "Syne";
+  src: url("https://fonts.gstatic.com/s/syne/v22/8vIS7w402Vvl0Zbf.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("https://fonts.gstatic.com/s/jetbrainsmono/v18/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKxjPVmUsaaDhw.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--void-black);
+  color: var(--stark-white);
+  font-family: "Syne", sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--blood-red);
+  color: var(--stark-white);
+}
+
+.film-grain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+.insomniac-mode .film-grain {
+  opacity: 0.08;
+  animation: grain-shake 0.5s infinite;
+}
+
+@keyframes grain-shake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2px, 2px); }
+  50% { transform: translate(2px, -2px); }
+  75% { transform: translate(-2px, -2px); }
+}
+
+.glassmorphism {
+  background: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(250, 249, 246, 0.08);
+}
+
+.glitch-text {
+  position: relative;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.8;
+}
+
+.glitch-text::before {
+  animation: glitch-1 3s infinite linear alternate-reverse;
+  clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+  color: var(--blood-red);
+}
+
+.glitch-text::after {
+  animation: glitch-2 2s infinite linear alternate-reverse;
+  clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+  color: var(--crimson);
+}
+
+@keyframes glitch-1 {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(-3px, 3px); }
+  40% { transform: translate(-3px, -3px); }
+  60% { transform: translate(3px, 3px); }
+  80% { transform: translate(3px, -3px); }
+}
+
+@keyframes glitch-2 {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(3px, -3px); }
+  40% { transform: translate(3px, 3px); }
+  60% { transform: translate(-3px, -3px); }
+  80% { transform: translate(-3px, 3px); }
+}
+
+.brutalist-card {
+  background: var(--deep-grey);
+  border: 2px solid var(--muted-zinc);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.brutalist-card:hover {
+  border-color: var(--blood-red);
+  transform: translate(-4px, -4px);
+  box-shadow: 8px 8px 0 var(--blood-red);
+}
+
+.terminal-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--blood-red);
+  font-family: "JetBrains Mono", monospace;
+  caret-color: var(--blood-red);
+}
+
+.terminal-input::placeholder {
+  color: var(--muted-zinc);
+  opacity: 0.5;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--void-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted-zinc);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--blood-red);
+}
